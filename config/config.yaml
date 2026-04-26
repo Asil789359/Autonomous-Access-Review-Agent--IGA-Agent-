@@ -1,0 +1,224 @@
+# IGA Agent Configuration File
+# Autonomous Access Review Agent Configuration
+
+# AWS Configuration
+aws:
+  region: us-east-1
+  # Credentials should be set via environment variables
+  # AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY
+
+# OpenAI Configuration (for LLM reasoning)
+openai:
+  model: gpt-4
+  # API key should be set via OPENAI_API_KEY environment variable
+  max_tokens: 4000
+  temperature: 0.3
+
+# Risk Scoring Configuration
+risk_scoring:
+  high_risk_threshold: 0.8
+  medium_risk_threshold: 0.5
+  unused_permission_days: 90
+  
+  # Risk factor weights
+  weights:
+    admin_access: 0.3
+    wildcard_permissions: 0.4
+    unused_account: 0.2
+    cross_account_access: 0.1
+    permission_count: 0.15
+    group_membership: 0.1
+    account_age: 0.05
+    permission_diversity: 0.05
+
+# Anomaly Detection Configuration
+anomaly_detection:
+  isolation_forest_contamination: 0.1
+  min_cluster_size: 3
+  permission_similarity_threshold: 0.8
+  
+  # Feature engineering
+  features:
+    - entity_type
+    - attached_policies_count
+    - inline_policies_count
+    - groups_count
+    - total_policies
+    - has_admin_policies
+    - policy_diversity
+    - account_age_days
+    - days_since_last_use
+    - has_wildcard_permissions
+    - permission_complexity
+
+# Graph Analysis Configuration
+graph_analysis:
+  # Centrality measures to calculate
+  centrality_measures:
+    - degree
+    - betweenness
+    - pagerank
+    - closeness
+  
+  # Community detection
+  community_detection:
+    algorithm: louvain
+    min_community_size: 3
+
+# Compliance Configuration
+compliance:
+  standards:
+    - SOC2
+    - ISO27001
+    - NIST
+    - GDPR
+  
+  report_format: html
+  include_recommendations: true
+  
+  # Compliance scoring weights
+  scoring_weights:
+    SOC2: 0.4
+    ISO27001: 0.3
+    NIST: 0.3
+
+# Dashboard Configuration
+dashboard:
+  host: 127.0.0.1
+  port: 8050
+  debug: false
+  
+  # Visualization settings
+  charts:
+    risk_distribution:
+      type: pie
+      colors:
+        low: "#28a745"
+        medium: "#ffc107"
+        high: "#fd7e14"
+        critical: "#dc3545"
+    
+    risk_heatmap:
+      type: heatmap
+      colorscale: "RdYlGn_r"
+
+# Logging Configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/iga_agent.log
+  
+  # Log rotation
+  rotation:
+    max_size: 10MB
+    backup_count: 5
+
+# Data Storage Configuration
+storage:
+  data_directory: data
+  reports_directory: reports
+  
+  # File formats
+  output_formats:
+    scan_results: json
+    risk_analysis: json
+    compliance_report: html
+  
+  # Retention policy
+  retention:
+    days: 90
+    max_files: 100
+
+# Performance Configuration
+performance:
+  # Parallel processing
+  max_workers: 4
+  
+  # Batch sizes
+  batch_sizes:
+    iam_scan: 50
+    risk_analysis: 100
+    anomaly_detection: 200
+  
+  # Caching
+  cache:
+    enabled: true
+    ttl: 3600  # 1 hour
+    max_size: 1000
+
+# Security Configuration
+security:
+  # Data encryption
+  encrypt_sensitive_data: true
+  
+  # Access control
+  require_authentication: false
+  
+  # Audit logging
+  audit_log: true
+  audit_log_file: logs/audit.log
+
+# Monitoring Configuration
+monitoring:
+  # Metrics collection
+  collect_metrics: true
+  
+  # Health checks
+  health_check_interval: 300  # 5 minutes
+  
+  # Alerting
+  alerts:
+    enabled: true
+    channels:
+      - email
+      - slack
+    
+    thresholds:
+      high_risk_entities: 10
+      critical_anomalies: 5
+      compliance_score_below: 0.7
+
+# Integration Configuration
+integrations:
+  # SIEM integration
+  siem:
+    enabled: false
+    type: splunk  # splunk, elastic, etc.
+    endpoint: ""
+    
+  # Ticketing system
+  ticketing:
+    enabled: false
+    type: jira  # jira, servicenow, etc.
+    endpoint: ""
+    
+  # Notification services
+  notifications:
+    email:
+      enabled: false
+      smtp_server: ""
+      smtp_port: 587
+      username: ""
+      password: ""
+    
+    slack:
+      enabled: false
+      webhook_url: ""
+
+# Advanced Configuration
+advanced:
+  # Machine learning models
+  ml_models:
+    anomaly_detection: isolation_forest
+    clustering: dbscan
+    
+  # Feature engineering
+  feature_selection:
+    automatic: true
+    importance_threshold: 0.01
+  
+  # Model training
+  training:
+    cross_validation: true
+    test_size: 0.2
+    random_state: 42
